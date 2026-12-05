@@ -1,4 +1,5 @@
-const BASE = import.meta.env.VITE_API_URL || '/api';
+const configuredApiUrl = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+const BASE = configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`;
 export class ApiError extends Error { constructor(message, status) { super(message); this.status = status; } }
 export async function api(path, options = {}) {
   const token = localStorage.getItem('libraqr_token');
