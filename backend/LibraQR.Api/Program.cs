@@ -74,7 +74,33 @@ static string NewCopyCode() => "LQR-" + Guid.NewGuid().ToString("N")[..12].ToUpp
 app.MapPost("/api/auth/login", async (LoginRequest req, LibraryDbContext db, TokenService tokens) => {
     var user = await db.Users.FirstOrDefaultAsync(u => u.Email == req.Email.Trim().ToLower());
     if (user == null || !user.IsActive || !Passwords.Verify(req.Password, user.PasswordHash)) return Results.Unauthorized();
+    if (Passwords.NeedsUpgrade(user.PasswordHash))
+    {
+        user.PasswordHash = Passwords.Hash(req.Password);
+        await db.SaveChangesAsync();
+    }
     return Results.Ok(new { token = tokens.Create(user), user = new { user.Id, user.FullName, user.Email, role = user.Role.ToString(), user.Phone } });
+}).AllowAnonymous();
+
+app.MapPost("/api/auth/register", async (RegisterRequest req, LibraryDbContext db) => {
+    if (string.IsNullOrWhiteSpace(req.FullName) || req.FullName.Trim().Length > 200 || !ValidEmail(req.Email) || string.IsNullOrWhiteSpace(req.Password) || req.Password.Length < 8)
+        return Results.BadRequest(new { message = "Họ tên, email hợp lệ và mật khẩu tối thiểu 8 ký tự là bắt buộc." });
+    if (!string.Equals(req.Password, req.ConfirmPassword, StringComparison.Ordinal))
+        return Results.BadRequest(new { message = "Xác nhận mật khẩu không khớp." });
+
+    var email = req.Email.Trim().ToLowerInvariant();
+    if (await db.Users.AnyAsync(u => u.Email == email))
+        return Results.Conflict(new { message = "Email đã tồn tại." });
+
+    var user = new AppUser {
+        FullName = req.FullName.Trim(),
+        Email = email,
+        PasswordHash = Passwords.Hash(req.Password),
+        Role = UserRole.Member
+    };
+    db.Users.Add(user);
+    await db.SaveChangesAsync();
+    return Results.Created($"/api/members/{user.Id}", new { user.Id, user.FullName, user.Email, role = user.Role.ToString() });
 }).AllowAnonymous();
 
 app.MapGet("/api/auth/me", async (ClaimsPrincipal identity, LibraryDbContext db) => {

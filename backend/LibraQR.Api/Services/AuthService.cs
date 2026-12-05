@@ -11,13 +11,16 @@ public static class Passwords
 {
     public static string Hash(string password)
     {
-        byte[] salt = RandomNumberGenerator.GetBytes(16);
-        byte[] hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, 150_000, HashAlgorithmName.SHA256, 32);
-        return $"{Convert.ToBase64String(salt)}:{Convert.ToBase64String(hash)}";
+        return BCrypt.Net.BCrypt.HashPassword(password, workFactor: 12);
     }
 
     public static bool Verify(string password, string stored)
     {
+        if (stored.StartsWith("$2", StringComparison.Ordinal))
+            return BCrypt.Net.BCrypt.Verify(password, stored);
+
+        // Existing local/demo accounts used PBKDF2 before public registration was added.
+        // Keep them usable and upgrade the stored hash after a successful login.
         try
         {
             var parts = stored.Split(':');
@@ -28,6 +31,8 @@ public static class Passwords
         }
         catch { return false; }
     }
+
+    public static bool NeedsUpgrade(string stored) => !stored.StartsWith("$2", StringComparison.Ordinal) || BCrypt.Net.BCrypt.PasswordNeedsRehash(stored, 12);
 }
 
 public sealed class TokenService(IConfiguration config)
