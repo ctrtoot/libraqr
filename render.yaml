@@ -1,7 +1,9 @@
+
 services:
   - type: web
     name: libraqr-api
     runtime: docker
+    plan: free
     dockerfilePath: ./backend/LibraQR.Api/Dockerfile
     dockerContext: ./backend/LibraQR.Api
     healthCheckPath: /api/health
