@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: libraqr-api
+    runtime: docker
+    dockerfilePath: ./backend/LibraQR.Api/Dockerfile
+    dockerContext: ./backend/LibraQR.Api
+    healthCheckPath: /api/health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: LIBRAQR_JWT_KEY
+        sync: false
+      - key: Cors__AllowedOrigins__0
+        sync: false
