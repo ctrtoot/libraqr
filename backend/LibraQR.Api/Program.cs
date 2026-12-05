@@ -1,0 +1,228 @@
+using System.Security.Claims;
+using System.Text;
+using LibraQR.Api.Data;
+using LibraQR.Api.DTOs;
+using LibraQR.Api.Models;
+using LibraQR.Api.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+
+var builder = WebApplication.CreateBuilder(args);
+var secret = builder.Configuration["LIBRAQR_JWT_KEY"] ?? builder.Configuration["Jwt:Key"] ?? "";
+if (Encoding.UTF8.GetByteCount(secret) < 32) throw new InvalidOperationException("Configure LIBRAQR_JWT_KEY (at least 32 bytes) in environment variables. See README.");
+var connectionString = builder.Configuration.GetConnectionString("Default");
+if (string.IsNullOrWhiteSpace(connectionString)) throw new InvalidOperationException("Configure ConnectionStrings__Default for PostgreSQL. See README.");
+builder.Services.AddDbContext<LibraryDbContext>(o => o.UseNpgsql(connectionString, npgsql => npgsql.EnableRetryOnFailure()));
+builder.Services.AddScoped<TokenService>();
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o =>
+{
+    o.TokenValidationParameters = new TokenValidationParameters {
+        ValidateIssuer = true, ValidIssuer = builder.Configuration["Jwt:Issuer"],
+        ValidateAudience = true, ValidAudience = builder.Configuration["Jwt:Audience"],
+        ValidateIssuerSigningKey = true, IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret)),
+        ValidateLifetime = true, ClockSkew = TimeSpan.FromSeconds(30)
+    };
+});
+builder.Services.AddAuthorization(options => options.AddPolicy("Admin", policy => policy.RequireRole("Admin")));
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c => {
+    c.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme {
+        Name = "Authorization", Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+        Scheme = "bearer", BearerFormat = "JWT", In = Microsoft.OpenApi.Models.ParameterLocation.Header
+    });
+    c.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement {
+        [new Microsoft.OpenApi.Models.OpenApiSecurityScheme {
+            Reference = new Microsoft.OpenApi.Models.OpenApiReference { Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme, Id = "Bearer" }
+        }] = Array.Empty<string>()
+    });
+});
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+    ?? ["http://localhost:5173", "http://127.0.0.1:5173"];
+builder.Services.AddCors(o => o.AddPolicy("Frontend", p => p
+    .WithOrigins(allowedOrigins)
+    .AllowAnyHeader()
+    .AllowAnyMethod()));
+var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+    await db.Database.MigrateAsync();
+    await SeedData.Initialize(db);
+}
+if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
+app.UseCors("Frontend");
+app.UseAuthentication();
+app.UseAuthorization();
+
+static int CurrentUser(ClaimsPrincipal user) => int.TryParse(user.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : -1;
+static object BookDto(Book b) => new {
+    b.Id, b.Title, b.Author, b.Isbn, b.Category, b.Publisher, b.Shelf, b.CoverUrl, b.Description,
+    total = b.Copies.Count, available = b.Copies.Count(c => c.Status == CopyStatus.Available),
+    borrowed = b.Copies.Count(c => c.Status == CopyStatus.Borrowed),
+    copies = b.Copies.OrderBy(c => c.Id).Select(c => new { c.Id, c.Code, status = c.Status.ToString() })
+};
+static object LoanDto(Loan l) => new {
+    l.Id, l.MemberId, memberName = l.Member.FullName, l.BookCopyId, l.BookCopy.Code,
+    bookTitle = l.BookCopy.Book.Title, bookAuthor = l.BookCopy.Book.Author,
+    l.BorrowedAtUtc, l.DueAtUtc, l.ReturnedAtUtc, status = l.Status.ToString(), l.Note,
+    isOverdue = l.Status == LoanStatus.Borrowed && l.DueAtUtc < DateTime.UtcNow
+};
+static bool ValidEmail(string? email) => !string.IsNullOrWhiteSpace(email) && email.Contains('@') && email.Length <= 200;
+static string NewCopyCode() => "LQR-" + Guid.NewGuid().ToString("N")[..12].ToUpperInvariant();
+
+app.MapPost("/api/auth/login", async (LoginRequest req, LibraryDbContext db, TokenService tokens) => {
+    var user = await db.Users.FirstOrDefaultAsync(u => u.Email == req.Email.Trim().ToLower());
+    if (user == null || !user.IsActive || !Passwords.Verify(req.Password, user.PasswordHash)) return Results.Unauthorized();
+    return Results.Ok(new { token = tokens.Create(user), user = new { user.Id, user.FullName, user.Email, role = user.Role.ToString(), user.Phone } });
+}).AllowAnonymous();
+
+app.MapGet("/api/auth/me", async (ClaimsPrincipal identity, LibraryDbContext db) => {
+    var u = await db.Users.FindAsync(CurrentUser(identity));
+    return u == null || !u.IsActive ? Results.Unauthorized() : Results.Ok(new { u.Id, u.FullName, u.Email, role = u.Role.ToString(), u.Phone });
+}).RequireAuthorization();
+
+app.MapGet("/api/dashboard", async (ClaimsPrincipal user, LibraryDbContext db) => {
+    int id = CurrentUser(user);
+    bool admin = user.IsInRole("Admin");
+    var loans = db.Loans.Where(l => admin || l.MemberId == id);
+    return Results.Ok(new {
+        bookTitles = await db.Books.CountAsync(),
+        totalCopies = await db.Copies.CountAsync(),
+        availableCopies = await db.Copies.CountAsync(c => c.Status == CopyStatus.Available),
+        borrowedCopies = await db.Copies.CountAsync(c => c.Status == CopyStatus.Borrowed),
+        members = admin ? await db.Users.CountAsync(u => u.Role == UserRole.Member && u.IsActive) : 0,
+        activeLoans = await loans.CountAsync(l => l.Status == LoanStatus.Borrowed),
+        overdueLoans = await loans.CountAsync(l => l.Status == LoanStatus.Borrowed && l.DueAtUtc < DateTime.UtcNow),
+        recentLoans = (await loans.Include(l => l.Member).Include(l => l.BookCopy).ThenInclude(c => c.Book)
+            .OrderByDescending(l => l.BorrowedAtUtc).Take(6).ToListAsync()).Select(LoanDto)
+    });
+}).RequireAuthorization();
+
+app.MapGet("/api/books", async (LibraryDbContext db, string? search, string? category) => {
+    var query = db.Books.Include(b => b.Copies).AsQueryable();
+    if (!string.IsNullOrWhiteSpace(search)) query = query.Where(b => b.Title.Contains(search) || b.Author.Contains(search) || (b.Isbn != null && b.Isbn.Contains(search)));
+    if (!string.IsNullOrWhiteSpace(category)) query = query.Where(b => b.Category == category);
+    return Results.Ok((await query.OrderByDescending(b => b.Id).ToListAsync()).Select(BookDto));
+}).RequireAuthorization();
+
+app.MapGet("/api/books/{id:int}", async (int id, LibraryDbContext db) => {
+    var b = await db.Books.Include(x => x.Copies).FirstOrDefaultAsync(x => x.Id == id);
+    return b == null ? Results.NotFound() : Results.Ok(BookDto(b));
+}).RequireAuthorization();
+
+app.MapPost("/api/books", async (BookRequest req, LibraryDbContext db) => {
+    if (string.IsNullOrWhiteSpace(req.Title) || string.IsNullOrWhiteSpace(req.Author) || req.Quantity is < 1 or > 500)
+        return Results.BadRequest(new { message = "Tên sách, tác giả và số lượng (1–500) là bắt buộc." });
+    if (await db.Copies.CountAsync() + req.Quantity > 500) return Results.BadRequest(new { message = "MVP giới hạn tối đa 500 bản sách." });
+    var b = new Book { Title = req.Title.Trim(), Author = req.Author.Trim(), Isbn = req.Isbn?.Trim(), Category = req.Category?.Trim() ?? "Khác", Publisher = req.Publisher?.Trim(), Shelf = req.Shelf?.Trim(), CoverUrl = req.CoverUrl?.Trim(), Description = req.Description?.Trim() };
+    for (int i = 0; i < req.Quantity; i++) b.Copies.Add(new BookCopy { Code = NewCopyCode() });
+    db.Books.Add(b);
+    await db.SaveChangesAsync();
+    return Results.Created($"/api/books/{b.Id}", BookDto(b));
+}).RequireAuthorization("Admin");
+
+app.MapPut("/api/books/{id:int}", async (int id, BookRequest req, LibraryDbContext db) => {
+    if (string.IsNullOrWhiteSpace(req.Title) || string.IsNullOrWhiteSpace(req.Author)) return Results.BadRequest(new { message = "Tên sách và tác giả không được trống." });
+    var b = await db.Books.Include(x => x.Copies).FirstOrDefaultAsync(x => x.Id == id);
+    if (b == null) return Results.NotFound();
+    b.Title = req.Title.Trim(); b.Author = req.Author.Trim(); b.Isbn = req.Isbn?.Trim(); b.Category = req.Category?.Trim() ?? "Khác";
+    b.Publisher = req.Publisher?.Trim(); b.Shelf = req.Shelf?.Trim(); b.CoverUrl = req.CoverUrl?.Trim(); b.Description = req.Description?.Trim();
+    await db.SaveChangesAsync();
+    return Results.Ok(BookDto(b));
+}).RequireAuthorization("Admin");
+
+app.MapPost("/api/books/{id:int}/copies", async (int id, LibraryDbContext db) => {
+    if (await db.Copies.CountAsync() >= 500) return Results.BadRequest(new { message = "MVP giới hạn 500 bản sách." });
+    var b = await db.Books.FindAsync(id);
+    if (b == null) return Results.NotFound();
+    var copy = new BookCopy { BookId = id, Code = NewCopyCode() }; db.Copies.Add(copy);
+    await db.SaveChangesAsync();
+    return Results.Ok(new { copy.Id, copy.Code, status = copy.Status.ToString() });
+}).RequireAuthorization("Admin");
+
+app.MapPatch("/api/copies/{id:int}/status", async (int id, CopyStatusRequest req, LibraryDbContext db) => {
+    var copy = await db.Copies.FindAsync(id);
+    if (copy == null) return Results.NotFound();
+    if (copy.Status == CopyStatus.Borrowed) return Results.Conflict(new { message = "Phải trả sách trước khi đổi trạng thái." });
+    if (!Enum.TryParse<CopyStatus>(req.Status, true, out var status) || status == CopyStatus.Borrowed) return Results.BadRequest(new { message = "Trạng thái không hợp lệ." });
+    copy.Status = status; await db.SaveChangesAsync(); return Results.Ok(new { copy.Id, status = copy.Status.ToString() });
+}).RequireAuthorization("Admin");
+
+app.MapDelete("/api/books/{id:int}", async (int id, LibraryDbContext db) => {
+    var b = await db.Books.Include(x => x.Copies).FirstOrDefaultAsync(x => x.Id == id);
+    if (b == null) return Results.NotFound();
+    var ids = b.Copies.Select(c => c.Id).ToArray();
+    if (await db.Loans.AnyAsync(l => ids.Contains(l.BookCopyId))) return Results.Conflict(new { message = "Sách đã có lịch sử mượn, không thể xóa. Hãy giữ lại để bảo toàn dữ liệu." });
+    db.Copies.RemoveRange(b.Copies); db.Books.Remove(b); await db.SaveChangesAsync(); return Results.NoContent();
+}).RequireAuthorization("Admin");
+
+app.MapGet("/api/copies/lookup/{code}", async (string code, LibraryDbContext db) => {
+    var c = await db.Copies.Include(c => c.Book).FirstOrDefaultAsync(x => x.Code == code);
+    return c == null ? Results.NotFound(new { message = "Không tìm thấy QR sách." }) : Results.Ok(new { c.Id, c.Code, status = c.Status.ToString(), c.BookId, c.Book.Title, c.Book.Author });
+}).RequireAuthorization("Admin");
+
+app.MapGet("/api/members", async (LibraryDbContext db, string? search) => {
+    var q = db.Users.Where(u => u.Role == UserRole.Member).AsQueryable();
+    if (!string.IsNullOrWhiteSpace(search)) q = q.Where(u => u.FullName.Contains(search) || u.Email.Contains(search));
+    return Results.Ok(await q.OrderBy(u => u.FullName).Select(u => new { u.Id, u.FullName, u.Email, u.Phone, u.IsActive, u.CreatedAtUtc }).ToListAsync());
+}).RequireAuthorization("Admin");
+
+app.MapPost("/api/members", async (MemberRequest req, LibraryDbContext db) => {
+    if (string.IsNullOrWhiteSpace(req.FullName) || !ValidEmail(req.Email) || string.IsNullOrWhiteSpace(req.Password) || req.Password.Length < 8)
+        return Results.BadRequest(new { message = "Họ tên, email hợp lệ và mật khẩu tối thiểu 8 ký tự là bắt buộc." });
+    var email = req.Email.Trim().ToLower();
+    if (await db.Users.AnyAsync(u => u.Email == email)) return Results.Conflict(new { message = "Email đã tồn tại." });
+    var u = new AppUser { FullName = req.FullName.Trim(), Email = email, Phone = req.Phone?.Trim(), PasswordHash = Passwords.Hash(req.Password), Role = UserRole.Member };
+    db.Users.Add(u); await db.SaveChangesAsync(); return Results.Created($"/api/members/{u.Id}", new { u.Id, u.FullName, u.Email, u.Phone, u.IsActive });
+}).RequireAuthorization("Admin");
+
+app.MapPut("/api/members/{id:int}", async (int id, MemberRequest req, LibraryDbContext db) => {
+    var u = await db.Users.FindAsync(id);
+    if (u == null || u.Role != UserRole.Member) return Results.NotFound();
+    if (string.IsNullOrWhiteSpace(req.FullName) || !ValidEmail(req.Email)) return Results.BadRequest(new { message = "Thông tin không hợp lệ." });
+    var email = req.Email.Trim().ToLower();
+    if (await db.Users.AnyAsync(x => x.Id != id && x.Email == email)) return Results.Conflict(new { message = "Email đã tồn tại." });
+    u.FullName = req.FullName.Trim(); u.Email = email; u.Phone = req.Phone?.Trim();
+    if (!string.IsNullOrWhiteSpace(req.Password)) { if (req.Password.Length < 8) return Results.BadRequest(new { message = "Mật khẩu tối thiểu 8 ký tự." }); u.PasswordHash = Passwords.Hash(req.Password); }
+    await db.SaveChangesAsync(); return Results.Ok(new { u.Id, u.FullName, u.Email, u.Phone, u.IsActive });
+}).RequireAuthorization("Admin");
+
+app.MapGet("/api/loans", async (ClaimsPrincipal user, LibraryDbContext db, string? status) => {
+    var id = CurrentUser(user);
+    var q = db.Loans.Include(l => l.Member).Include(l => l.BookCopy).ThenInclude(c => c.Book)
+        .Where(l => user.IsInRole("Admin") || l.MemberId == id).AsQueryable();
+    if (string.Equals(status, "active", StringComparison.OrdinalIgnoreCase)) q = q.Where(l => l.Status == LoanStatus.Borrowed);
+    if (string.Equals(status, "returned", StringComparison.OrdinalIgnoreCase)) q = q.Where(l => l.Status == LoanStatus.Returned);
+    return Results.Ok((await q.OrderByDescending(l => l.BorrowedAtUtc).ToListAsync()).Select(LoanDto));
+}).RequireAuthorization();
+
+app.MapPost("/api/loans/borrow", async (BorrowRequest req, LibraryDbContext db) => {
+    if (req.Days is < 1 or > 90) return Results.BadRequest(new { message = "Số ngày mượn phải từ 1–90." });
+    await using var tx = await db.Database.BeginTransactionAsync();
+    var member = await db.Users.FindAsync(req.MemberId);
+    if (member == null || !member.IsActive || member.Role != UserRole.Member) return Results.BadRequest(new { message = "Thành viên không hợp lệ." });
+    var copy = await db.Copies.FirstOrDefaultAsync(c => c.Code == req.CopyCode);
+    if (copy == null) return Results.NotFound(new { message = "Không tìm thấy QR sách." });
+    if (copy.Status != CopyStatus.Available) return Results.Conflict(new { message = "Cuốn sách này không sẵn sàng cho mượn." });
+    if (await db.Loans.AnyAsync(l => l.BookCopyId == copy.Id && l.Status == LoanStatus.Borrowed)) return Results.Conflict(new { message = "Sách đã được mượn." });
+    if (await db.Loans.CountAsync(l => l.MemberId == member.Id && l.Status == LoanStatus.Borrowed) >= 5) return Results.BadRequest(new { message = "Mỗi thành viên được mượn tối đa 5 cuốn." });
+    var loan = new Loan { MemberId = member.Id, BookCopyId = copy.Id, BorrowedAtUtc = DateTime.UtcNow, DueAtUtc = DateTime.UtcNow.AddDays(req.Days), Note = req.Note };
+    copy.Status = CopyStatus.Borrowed; db.Loans.Add(loan);
+    await db.SaveChangesAsync(); await tx.CommitAsync();
+    return Results.Ok(new { loan.Id, loan.MemberId, loan.BookCopyId, loan.DueAtUtc, message = "Mượn sách thành công." });
+}).RequireAuthorization("Admin");
+
+app.MapPost("/api/loans/return", async (ReturnRequest req, LibraryDbContext db) => {
+    await using var tx = await db.Database.BeginTransactionAsync();
+    var copy = await db.Copies.FirstOrDefaultAsync(c => c.Code == req.CopyCode);
+    if (copy == null) return Results.NotFound(new { message = "Không tìm thấy QR sách." });
+    var loan = await db.Loans.Where(l => l.BookCopyId == copy.Id && l.Status == LoanStatus.Borrowed).OrderByDescending(l => l.BorrowedAtUtc).FirstOrDefaultAsync();
+    if (loan == null) return Results.Conflict(new { message = "Không có phiếu mượn đang hoạt động." });
+    loan.Status = LoanStatus.Returned; loan.ReturnedAtUtc = DateTime.UtcNow; copy.Status = CopyStatus.Available;
+    await db.SaveChangesAsync(); await tx.CommitAsync();
+    return Results.Ok(new { loan.Id, loan.ReturnedAtUtc, message = "Trả sách thành công." });
+}).RequireAuthorization("Admin");
+
+app.MapGet("/api/health", () => Results.Ok(new { status = "ok", service = "LibraQR.Api", time = DateTime.UtcNow }));
+app.Run();

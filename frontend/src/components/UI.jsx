@@ -1,0 +1,9 @@
+import React, { useEffect } from 'react';
+import { X, AlertCircle, CheckCircle2, LoaderCircle, BookOpen, Search } from 'lucide-react';
+export function PageHead({eyebrow,title,description,children}) {return <div className="page-head"><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p className="muted">{description}</p></div><div className="page-actions">{children}</div></div>}
+export function Notice({message,type='error',onClose}){return message?<div className={'alert '+type}>{type==='success'?<CheckCircle2 size={18}/>:<AlertCircle size={18}/>}<span>{message}</span>{onClose&&<button onClick={onClose}><X size={16}/></button>}</div>:null}
+export function Modal({title,onClose,children,wide=false}) {useEffect(()=>{const h=e=>{if(e.key==='Escape')onClose()};window.addEventListener('keydown',h);return()=>window.removeEventListener('keydown',h)},[onClose]);return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}><div className={'modal '+(wide?'modal-wide':'')}><div className="modal-head"><h3>{title}</h3><button className="icon-btn" onClick={onClose}><X size={20}/></button></div><div className="modal-body">{children}</div></div></div>}
+export function Empty({title='Chưa có dữ liệu',description='Dữ liệu sẽ xuất hiện tại đây.'}){return <div className="empty"><BookOpen size={36}/><h3>{title}</h3><p>{description}</p></div>}
+export function Loading(){return <div className="loading"><LoaderCircle className="spin"/>Đang tải dữ liệu...</div>}
+export function SearchBox({value,onChange,placeholder='Tìm kiếm...'}){return <div className="search-box"><Search size={18}/><input value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/></div>}
+export function Pill({status,children}){return <span className={'pill '+(status==='Available'||status==='Returned'?'green':status==='Borrowed'?'blue':status==='overdue'?'red':'gray')}>{children}</span>}

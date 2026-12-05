@@ -1,0 +1,4 @@
+bin/
+obj/
+libraqr.db
+appsettings.Development.json

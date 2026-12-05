@@ -1,0 +1,5 @@
+{
+  "profiles": {
+    "http": { "commandName": "Project", "launchBrowser": true, "launchUrl": "swagger", "applicationUrl": "http://localhost:5088", "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development", "LIBRAQR_JWT_KEY": "demo-only-local-dev-secret-key-please-change-before-production-12345" } }
+  }
+}

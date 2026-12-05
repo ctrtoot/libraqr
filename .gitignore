@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.env
+**/appsettings.Development.json
+**/*.db
+**/*.db-shm
+**/*.db-wal
+.DS_Store
