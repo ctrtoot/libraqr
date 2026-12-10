@@ -1,3 +1,4 @@
+using System.Net.Mail;
 using System.Security.Claims;
 using System.Text;
 using LibraQR.Api.Data;
@@ -80,12 +81,15 @@ static object LoanDto(Loan l) => new {
     l.BorrowedAtUtc, l.DueAtUtc, l.ReturnedAtUtc, status = l.Status.ToString(), l.Note,
     isOverdue = l.Status == LoanStatus.Borrowed && l.DueAtUtc < DateTime.UtcNow
 };
-static bool ValidEmail(string? email) => !string.IsNullOrWhiteSpace(email) && email.Contains('@') && email.Length <= 200;
+static bool ValidEmail(string? email) => !string.IsNullOrWhiteSpace(email) && email.Trim().Length <= 200 && MailAddress.TryCreate(email.Trim(), out var addr) && addr.Host.Contains('.');
 static string NewCopyCode() => "LQR-" + Guid.NewGuid().ToString("N")[..12].ToUpperInvariant();
 
 app.MapPost("/api/auth/login", async (LoginRequest req, LibraryDbContext db, TokenService tokens) => {
+    if (string.IsNullOrWhiteSpace(req.Email) || string.IsNullOrWhiteSpace(req.Password))
+        return Results.BadRequest(new { message = "Vui lòng nhập đầy đủ email và mật khẩu." });
     var user = await db.Users.FirstOrDefaultAsync(u => u.Email == req.Email.Trim().ToLower());
-    if (user == null || !user.IsActive || !Passwords.Verify(req.Password, user.PasswordHash)) return Results.Unauthorized();
+    if (user == null || !Passwords.Verify(req.Password, user.PasswordHash)) return Results.Unauthorized();
+    if (!user.IsActive) return Results.Json(new { message = "Tài khoản đã bị khóa. Vui lòng liên hệ thủ thư." }, statusCode: StatusCodes.Status403Forbidden);
     if (Passwords.NeedsUpgrade(user.PasswordHash))
     {
         user.PasswordHash = Passwords.Hash(req.Password);
@@ -94,11 +98,14 @@ app.MapPost("/api/auth/login", async (LoginRequest req, LibraryDbContext db, Tok
     return Results.Ok(new { token = tokens.Create(user), user = new { user.Id, user.FullName, user.Email, role = user.Role.ToString(), user.Phone } });
 }).AllowAnonymous();
 
-app.MapPost("/api/auth/register", async (RegisterRequest req, LibraryDbContext db) => {
+app.MapPost("/api/auth/register", async (RegisterRequest req, LibraryDbContext db, TokenService tokens) => {
     if (string.IsNullOrWhiteSpace(req.FullName) || req.FullName.Trim().Length > 200 || !ValidEmail(req.Email) || string.IsNullOrWhiteSpace(req.Password) || req.Password.Length < 8)
         return Results.BadRequest(new { message = "Họ tên, email hợp lệ và mật khẩu tối thiểu 8 ký tự là bắt buộc." });
     if (!string.Equals(req.Password, req.ConfirmPassword, StringComparison.Ordinal))
         return Results.BadRequest(new { message = "Xác nhận mật khẩu không khớp." });
+    var phone = string.IsNullOrWhiteSpace(req.Phone) ? null : req.Phone.Trim();
+    if (phone != null && phone.Length > 30)
+        return Results.BadRequest(new { message = "Số điện thoại tối đa 30 ký tự." });
 
     var email = req.Email.Trim().ToLowerInvariant();
     if (await db.Users.AnyAsync(u => u.Email == email))
@@ -107,12 +114,13 @@ app.MapPost("/api/auth/register", async (RegisterRequest req, LibraryDbContext d
     var user = new AppUser {
         FullName = req.FullName.Trim(),
         Email = email,
+        Phone = phone,
         PasswordHash = Passwords.Hash(req.Password),
         Role = UserRole.Member
     };
     db.Users.Add(user);
     await db.SaveChangesAsync();
-    return Results.Created($"/api/members/{user.Id}", new { user.Id, user.FullName, user.Email, role = user.Role.ToString() });
+    return Results.Created($"/api/members/{user.Id}", new { token = tokens.Create(user), user = new { user.Id, user.FullName, user.Email, role = user.Role.ToString(), user.Phone } });
 }).AllowAnonymous();
 
 app.MapGet("/api/auth/me", async (ClaimsPrincipal identity, LibraryDbContext db) => {
