@@ -37,8 +37,20 @@ builder.Services.AddSwaggerGen(c => {
         }] = Array.Empty<string>()
     });
 });
-var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
-    ?? ["http://localhost:5173", "http://127.0.0.1:5173"];
+var rawOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
+if (rawOrigins is null || rawOrigins.Length == 0)
+{
+    var singleOrigin = builder.Configuration["Cors:AllowedOrigins"];
+    if (!string.IsNullOrWhiteSpace(singleOrigin))
+        rawOrigins = singleOrigin.Split([',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+var allowedOrigins = (rawOrigins ?? ["http://localhost:5173", "http://127.0.0.1:5173"])
+    .Select(origin => origin.Trim().TrimEnd('/'))
+    .Where(origin => !string.IsNullOrWhiteSpace(origin))
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray();
+if (allowedOrigins.Length == 0)
+    allowedOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
 builder.Services.AddCors(o => o.AddPolicy("Frontend", p => p
     .WithOrigins(allowedOrigins)
     .AllowAnyHeader()

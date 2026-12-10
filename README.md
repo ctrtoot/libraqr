@@ -10,9 +10,9 @@ LibraQR-Fullstack/
 │   └── LibraQR.Api/
 │       ├── Program.cs              # REST endpoints, validation, policies
 │       ├── Models/Entities.cs      # User, Book, BookCopy, Loan
-│       ├── Data/LibraryDbContext.cs # EF Core + SQLite
+│       ├── Data/LibraryDbContext.cs # EF Core + PostgreSQL
 │       ├── Data/SeedData.cs        # Demo data
-│       ├── Services/AuthService.cs # PBKDF2 + JWT
+│       ├── Services/AuthService.cs # BCrypt/PBKDF2 + JWT
 │       ├── DTOs/Requests.cs
 │       └── LibraQR.Api.csproj
 └── frontend/
@@ -25,7 +25,8 @@ LibraQR-Fullstack/
 
 ## Yêu cầu
 
-- .NET SDK 8 (https://dotnet.microsoft.com/download/dotnet/8.0)
+- .NET SDK 8+ (project target `net8.0`, khuyến nghị SDK 8+)
+- PostgreSQL 14+ (tạo sẵn database, ví dụ `libraqr`)
 - Node.js 20+ và npm
 - Trình duyệt Chrome, Edge hoặc Safari. Camera trên điện thoại cần HTTPS.
 
@@ -35,29 +36,38 @@ LibraQR-Fullstack/
 cd backend/LibraQR.Api
 ```
 
-Chọn **một** cách đặt khóa JWT (không commit khóa thật vào repository):
+Cấu hình **chuỗi kết nối PostgreSQL (`ConnectionStrings__Default`)** và **khóa JWT (`LIBRAQR_JWT_KEY`)** (không commit khóa/mật khẩu thật vào repository):
 
 **Windows PowerShell**
 ```powershell
+$env:ConnectionStrings__Default="Host=localhost;Port=5432;Database=libraqr;Username=postgres;Password=YOUR_POSTGRES_PASSWORD"
 $env:LIBRAQR_JWT_KEY="local-development-key-change-before-production-2026-12345"
 dotnet restore
-dotnet run --urls http://localhost:5088
+dotnet run --launch-profile http
 ```
 
 **macOS / Linux**
 ```bash
+export ConnectionStrings__Default="Host=localhost;Port=5432;Database=libraqr;Username=postgres;Password=YOUR_POSTGRES_PASSWORD"
 export LIBRAQR_JWT_KEY="local-development-key-change-before-production-2026-12345"
 dotnet restore
-dotnet run --urls http://localhost:5088
+dotnet run --launch-profile http
 ```
 
-Backend tạo tự động `libraqr.db` và dữ liệu demo lúc khởi động lần đầu.
+Hoặc lưu cục bộ qua `dotnet user-secrets` (chỉ áp dụng khi `ASPNETCORE_ENVIRONMENT=Development`, tức chạy với `--launch-profile http`):
 
-- Swagger: http://localhost:5088/swagger (khi ASPNETCORE_ENVIRONMENT=Development)
+```powershell
+dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=libraqr;Username=postgres;Password=YOUR_POSTGRES_PASSWORD"
+dotnet run --launch-profile http
+```
+
+Backend tự động chạy EF Core migration (`MigrateAsync`) và seed dữ liệu demo lúc khởi động lần đầu.
+
+- Swagger: http://localhost:5088/swagger (khi `ASPNETCORE_ENVIRONMENT=Development`)
 - Health check: http://localhost:5088/api/health
-- SQLite database: `backend/LibraQR.Api/libraqr.db`
+- Database: PostgreSQL theo `ConnectionStrings:Default`
 
-`launchSettings.json` có profile `http` và khóa thử nghiệm cục bộ để chạy nhanh với `dotnet run --launch-profile http`. Không dùng khóa này cho môi trường thật.
+`launchSettings.json` có profile `http` (cổng `5088`) và khóa JWT thử nghiệm cục bộ để chạy nhanh với `dotnet run --launch-profile http`. Không dùng khóa này cho môi trường thật.
 
 ## 2. Chạy Frontend (Terminal 2)
 
