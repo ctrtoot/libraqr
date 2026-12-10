@@ -167,12 +167,6 @@ export function LoginPage() {
     }
   };
 
-  const fillDemo = (demoEmail, demoPass) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    setError('');
-  };
-
   return (
     <AuthLayout mode="login" title="Chào mừng trở lại" subtitle="Đăng nhập để tiếp tục vào hệ thống thư viện">
       <form className="auth-form" onSubmit={submit} noValidate>
@@ -214,13 +208,6 @@ export function LoginPage() {
         <p className="auth-switch">
           Chưa có tài khoản? <Link to="/register">Đăng ký thành viên ngay</Link>
         </p>
-
-        <div className="demo-accounts">
-          <b>Điền nhanh demo</b>
-          <button type="button" onClick={() => fillDemo('admin@libraqr.local', 'Admin@123456')}>Admin</button>
-          <button type="button" onClick={() => fillDemo('member@libraqr.local', 'Member@123456')}>Thành viên</button>
-        </div>
-        <small className="muted">Tài khoản demo dùng để trải nghiệm nhanh trên môi trường thử nghiệm.</small>
       </form>
     </AuthLayout>
   );
