@@ -40,3 +40,21 @@
 .auth-form>button[type=submit],.auth-form>.btn{margin-top:4px}
 .auth-form .demo-accounts{margin-top:10px;padding-top:16px}
 @media(max-width:700px){.auth-row-2{grid-template-columns:1fr}}
+.rec-panel{padding:22px;margin-bottom:20px}
+.rec-controls{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.rec-controls .field{flex:1;min-width:250px}
+.rec-actions{display:flex;gap:10px;flex-wrap:wrap}
+.rec-summary{margin-top:16px;padding:13px 15px;border-radius:11px;background:#f4f3ff;border:1px solid #e5e3ff;color:#4f49c8;display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.55}
+.rec-summary svg{flex-shrink:0;margin-top:2px}
+.rec-state{padding:24px}
+.rec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rec-card{padding:20px;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.rec-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #27305713}
+.rec-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.rec-rank{font-size:11px;font-weight:800;color:#625cf0}
+.rec-card h3{font-size:15px;margin:4px 0 4px}
+.rec-author{font-size:12px;margin-bottom:10px}
+.rec-desc{font-size:12px;color:#5c677d;line-height:1.55;margin-bottom:16px;flex:1}
+.rec-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f1f6;padding-top:12px;font-size:11px}
+@media(max-width:1100px){.rec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.rec-grid{grid-template-columns:1fr}.rec-actions{width:100%}.rec-actions .btn{flex:1}}

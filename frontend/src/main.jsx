@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { BookOpen, LayoutDashboard, LibraryBig, Users, ScanLine, ClipboardList, LogOut, Menu, X, ShieldCheck } from 'lucide-react';
+import { BookOpen, LayoutDashboard, LibraryBig, Users, ScanLine, ClipboardList, LogOut, Menu, X, ShieldCheck, Sparkles } from 'lucide-react';
 import { get, post } from './lib/api';
 import { LoginPage, RegisterPage } from './pages/Auth';
 import Dashboard from './pages/Dashboard';
@@ -9,6 +9,7 @@ import Books from './pages/Books';
 import Members from './pages/Members';
 import Loans from './pages/Loans';
 import ScannerPage from './pages/ScannerPage';
+import Recommendations from './pages/Recommendations';
 import './style.css';
 
 const AuthContext = createContext(null);
@@ -34,13 +35,13 @@ function AuthProvider({ children }) {
   const register = async (payload) => saveSession(await post('/auth/register', payload));
   return <AuthContext.Provider value={{ user, login, register, logout }}>{loading ? <div className="full-center"><div className="spinner"/>Đang kiểm tra phiên đăng nhập...</div> : children}</AuthContext.Provider>;
 }
-const nav = [{to:'/', label:'Tổng quan', icon:LayoutDashboard},{to:'/books',label:'Kho sách',icon:BookOpen},{to:'/members',label:'Thành viên',icon:Users,admin:true},{to:'/scanner',label:'Quét QR mượn / trả',icon:ScanLine,admin:true},{to:'/loans',label:'Phiếu mượn',icon:ClipboardList}];
+const nav = [{to:'/', label:'Tổng quan', icon:LayoutDashboard},{to:'/books',label:'Kho sách',icon:BookOpen},{to:'/recommendations',label:'AI gợi ý sách',icon:Sparkles},{to:'/members',label:'Thành viên',icon:Users,admin:true},{to:'/scanner',label:'Quét QR mượn / trả',icon:ScanLine,admin:true},{to:'/loans',label:'Phiếu mượn',icon:ClipboardList}];
 function Shell() {
-  const { user, logout } = useAuth(); const [opened,setOpened] = useState(false); const isAdmin = user?.role === 'Admin'; const location = useLocation(); const currentPage = ({'/':'Tổng quan','/books':'Kho sách','/members':'Thành viên','/scanner':'Quét QR mượn / trả','/loans':'Phiếu mượn / trả'})[location.pathname] || 'Thư viện';
+  const { user, logout } = useAuth(); const [opened,setOpened] = useState(false); const isAdmin = user?.role === 'Admin'; const location = useLocation(); const currentPage = ({'/':'Tổng quan','/books':'Kho sách','/recommendations':'AI gợi ý sách','/members':'Thành viên','/scanner':'Quét QR mượn / trả','/loans':'Phiếu mượn / trả'})[location.pathname] || 'Thư viện';
   const items = nav.filter(x=>!x.admin||isAdmin);
   return <div className="shell"><div className={'overlay '+(opened?'show':'')} onClick={()=>setOpened(false)}/><aside className={'sidebar '+(opened?'open':'')}><div className="sidebar-top"><div className="brand-inline"><span className="brand-icon"><LibraryBig size={23}/></span><span>Libra<span className="brand-accent">QR</span></span></div><button className="icon-btn mobile-only" onClick={()=>setOpened(false)}><X size={20}/></button></div><p className="nav-caption">QUẢN LÝ THƯ VIỆN</p><nav>{items.map(x=><NavLink key={x.to} to={x.to} end={x.to==='/'} onClick={()=>setOpened(false)} className={({isActive})=>'nav-link '+(isActive?'active':'')}><x.icon size={19}/>{x.label}</NavLink>)}</nav><div className="sidebar-bottom"><div className="sidebar-tip"><ShieldCheck size={19}/><div><b>{isAdmin?'Thủ thư quản lý':'Tài khoản thành viên'}</b><small>{isAdmin?'Quét QR để xử lý mượn/trả':'Tra cứu sách và lịch sử của bạn'}</small></div></div><button className="nav-link logout" onClick={logout}><LogOut size={19}/>Đăng xuất</button></div></aside><div className="main-area"><header className="topbar"><div className="top-left"><button className="icon-btn mobile-only" onClick={()=>setOpened(true)}><Menu size={22}/></button><span className="top-crumb">LibraQR <span>/</span> <b>{currentPage}</b></span></div><div className="top-right"><span className="online-dot"/><span className="online-label">Hệ thống hoạt động</span><div className="user-chip"><span className="avatar">{user?.fullName?.[0]?.toUpperCase()||'U'}</span><div><b>{user?.fullName}</b><small>{isAdmin?'Quản trị viên':'Thành viên'}</small></div></div></div></header><main className="main-content"><Outlet/></main></div></div>;
 }
 function RequireLogin(){ const {user}=useAuth();return user?<Shell/>:<Navigate to="/login" replace/>; }
 function RequireAdmin({children}){const {user}=useAuth();return user?.role==='Admin'?children:<Navigate to="/" replace/>;}
-function App(){return <BrowserRouter><AuthProvider><Routes><Route path="/login" element={<LoginPage/>}/><Route path="/register" element={<RegisterPage/>}/><Route element={<RequireLogin/>}><Route index element={<Dashboard/>}/><Route path="books" element={<Books/>}/><Route path="members" element={<RequireAdmin><Members/></RequireAdmin>}/><Route path="scanner" element={<RequireAdmin><ScannerPage/></RequireAdmin>}/><Route path="loans" element={<Loans/>}/></Route><Route path="*" element={<Navigate to="/" replace/>}/></Routes></AuthProvider></BrowserRouter>}
+function App(){return <BrowserRouter><AuthProvider><Routes><Route path="/login" element={<LoginPage/>}/><Route path="/register" element={<RegisterPage/>}/><Route element={<RequireLogin/>}><Route index element={<Dashboard/>}/><Route path="books" element={<Books/>}/><Route path="recommendations" element={<Recommendations/>}/><Route path="members" element={<RequireAdmin><Members/></RequireAdmin>}/><Route path="scanner" element={<RequireAdmin><ScannerPage/></RequireAdmin>}/><Route path="loans" element={<Loans/>}/></Route><Route path="*" element={<Navigate to="/" replace/>}/></Routes></AuthProvider></BrowserRouter>}
 createRoot(document.getElementById('root')).render(<App/>);

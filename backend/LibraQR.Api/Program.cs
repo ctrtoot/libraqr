@@ -270,5 +270,51 @@ app.MapPost("/api/loans/return", async (ReturnRequest req, LibraryDbContext db) 
     return Results.Ok(new { loan.Id, loan.ReturnedAtUtc, message = "Trả sách thành công." });
 }).RequireAuthorization("Admin");
 
+app.MapGet("/api/recommendations", async (int? bookId, int? memberId, int? limit, ClaimsPrincipal user, LibraryDbContext db) => {
+    bool admin = user.IsInRole("Admin");
+    int currentId = CurrentUser(user);
+    int targetMemberId = admin ? (memberId ?? currentId) : currentId;
+
+    var books = await db.Books.Include(b => b.Copies).OrderBy(b => b.Id).ToListAsync();
+    List<int> likedIds;
+    string mode;
+
+    if (bookId.HasValue)
+    {
+        if (!books.Any(b => b.Id == bookId.Value))
+            return Results.NotFound(new { message = "Không tìm thấy sách mẫu." });
+        likedIds = [bookId.Value];
+        mode = "book";
+    }
+    else
+    {
+        likedIds = await db.Loans
+            .Where(l => l.MemberId == targetMemberId)
+            .Select(l => l.BookCopy.BookId)
+            .Distinct()
+            .ToListAsync();
+        mode = "history";
+    }
+
+    if (likedIds.Count == 0)
+        return Results.Ok(new {
+            mode,
+            sourceBooks = Array.Empty<string>(),
+            recommendations = Array.Empty<object>(),
+            message = "Chưa có lịch sử mượn. Hãy chọn một sách mẫu để xem AI gợi ý."
+        });
+
+    var result = BookRecommendation.Recommend(books, likedIds, limit ?? 5);
+    var sourceNames = books.Where(b => likedIds.Contains(b.Id)).Select(b => b.Title).ToList();
+    return Results.Ok(new {
+        mode,
+        sourceBooks = sourceNames,
+        recommendations = result,
+        message = result.Count == 0
+            ? "Không tìm thấy sách phù hợp đang còn sẵn."
+            : "Đã tính điểm bằng ML.NET TF-IDF và Cosine Similarity."
+    });
+}).RequireAuthorization();
+
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok", service = "LibraQR.Api", time = DateTime.UtcNow }));
 app.Run();
