@@ -17,7 +17,9 @@ import {
     ChevronRight,
     Building2,
     Hash,
-    Layers
+    Layers,
+    Check,
+    ScanLine
 } from 'lucide-react';
 
 import { QRCodeSVG } from 'qrcode.react';
@@ -26,6 +28,7 @@ import {
     get,
     post,
     put,
+    patch,
     del,
     exportCsv,
     statusVN
@@ -80,6 +83,8 @@ export default function Books() {
 
     const [editing, setEditing] = useState(null);
     const [qrBook, setQrBook] = useState(null);
+    const [qrFilter, setQrFilter] = useState('');
+    const [copiedCode, setCopiedCode] = useState('');
     const [detailBook, setDetailBook] = useState(null);
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(8);
@@ -197,6 +202,67 @@ export default function Books() {
         }
     };
 
+    const copyQrCode = async code => {
+        try {
+            await navigator.clipboard.writeText(code);
+            setCopiedCode(code);
+            setTimeout(() => setCopiedCode(prev => (prev === code ? '' : prev)), 1800);
+        } catch {
+            setError('Không thể sao chép mã QR vào clipboard.');
+        }
+    };
+
+    const changeCopyStatus = async (copy, status) => {
+        try {
+            await patch(`/copies/${copy.id}/status`, { status });
+            setSuccess(`Đã cập nhật trạng thái ${copy.code} thành "${statusVN[status] || status}".`);
+            const updated = await get('/books');
+            setBooks(updated);
+            const refreshed = updated.find(x => x.id === qrBook?.id);
+            if (refreshed) setQrBook(refreshed);
+        } catch (e) {
+            setError(e.message);
+        }
+    };
+
+    const downloadQrPng = (copy, book) => {
+        const svgEl = document.querySelector(`#qr-svg-${copy.id} svg`);
+        if (!svgEl) return;
+        const xml = new XMLSerializer().serializeToString(svgEl);
+        const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 360;
+            canvas.height = 420;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#e2e6f0';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+            ctx.drawImage(img, 45, 28, 270, 270);
+            ctx.fillStyle = '#182238';
+            ctx.font = 'bold 17px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            const titleText = book.title.length > 30 ? `${book.title.slice(0, 28)}…` : book.title;
+            ctx.fillText(titleText, 180, 332);
+            ctx.fillStyle = '#5852df';
+            ctx.font = 'bold 15px Consolas, monospace';
+            ctx.fillText(copy.code, 180, 362);
+            ctx.fillStyle = '#738099';
+            ctx.font = '12px Arial, sans-serif';
+            ctx.fillText(`LibraQR · Kệ: ${book.shelf || 'Chưa xếp kệ'}`, 180, 390);
+            URL.revokeObjectURL(url);
+            const link = document.createElement('a');
+            link.download = `${copy.code}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+        img.src = url;
+    };
+
     // Xuất danh sách sách ra CSV
     const exportBooks = () => {
         exportCsv(
@@ -265,6 +331,10 @@ export default function Books() {
                         .label small {
                             display: block;
                             font-size: 10px;
+                        }
+
+                        .no-print {
+                            display: none !important;
                         }
 
                         @media print {
@@ -702,22 +772,37 @@ export default function Books() {
             )}
 
             {/* Modal hiển thị QR */}
-            {qrBook && (
+            {qrBook && (() => {
+                const filteredCopies = (qrBook.copies || []).filter(c => !qrFilter || c.status === qrFilter);
+                return (
                 <Modal
                     title={`Mã QR – ${qrBook.title}`}
-                    onClose={() => setQrBook(null)}
+                    onClose={() => { setQrBook(null); setQrFilter(''); }}
                     wide
                 >
                     <p
                         className="muted"
-                        style={{ marginBottom: 16 }}
+                        style={{ marginBottom: 14 }}
                     >
-                        Mỗi bản sách có một mã QR duy nhất.
-                        In tem và dán vào cuốn sách tương ứng.
+                        Mỗi bản sách có một mã QR duy nhất. Bạn có thể sao chép, tải ảnh PNG hoặc in tem dán lên sách.
                     </p>
 
                     <div className="qr-head">
-                        <b>{qrBook.copies.length} bản sách</b>
+                        <div className="qr-head-left">
+                            <b>{filteredCopies.length}/{qrBook.copies.length} bản sách</b>
+                            <select
+                                className="qr-filter-select"
+                                aria-label="Lọc trạng thái bản sách"
+                                value={qrFilter}
+                                onChange={e => setQrFilter(e.target.value)}
+                            >
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="Available">Có sẵn</option>
+                                <option value="Borrowed">Đang mượn</option>
+                                <option value="Maintenance">Bảo trì</option>
+                                <option value="Lost">Thất lạc</option>
+                            </select>
+                        </div>
 
                         <div>
                             {admin && (
@@ -735,7 +820,7 @@ export default function Books() {
                                 onClick={printQr}
                             >
                                 <Printer size={16} />
-                                In QR
+                                In tem QR
                             </button>
                         </div>
                     </div>
@@ -744,29 +829,79 @@ export default function Books() {
                         id="qr-print-area"
                         className="qr-grid"
                     >
-                        {qrBook.copies.map(c => (
+                        {filteredCopies.map(c => (
                             <div
                                 className="label qr-label"
                                 key={c.id}
                             >
-                                <QRCodeSVG
-                                    value={c.code}
-                                    size={135}
-                                    includeMargin
-                                />
+                                <div id={`qr-svg-${c.id}`}>
+                                    <QRCodeSVG
+                                        value={c.code}
+                                        size={135}
+                                        includeMargin
+                                    />
+                                </div>
 
                                 <strong>{qrBook.title}</strong>
 
-                                <small>{c.code}</small>
+                                <small>{c.code}{qrBook.shelf ? ` · Kệ ${qrBook.shelf}` : ''}</small>
 
                                 <Pill status={c.status}>
                                     {statusVN[c.status] || c.status}
                                 </Pill>
+
+                                <div className="qr-card-tools no-print">
+                                    <button
+                                        type="button"
+                                        className="btn tiny secondary"
+                                        onClick={() => copyQrCode(c.code)}
+                                        title="Sao chép mã QR"
+                                    >
+                                        {copiedCode === c.code ? <Check size={14} /> : <Copy size={14} />}
+                                        {copiedCode === c.code ? 'Đã chép' : 'Chép mã'}
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="btn tiny secondary"
+                                        onClick={() => downloadQrPng(c, qrBook)}
+                                        title="Tải ảnh PNG"
+                                    >
+                                        <Download size={14} />
+                                        PNG
+                                    </button>
+
+                                    {admin && (
+                                        <Link
+                                            className="btn tiny secondary"
+                                            to={`/scanner?code=${encodeURIComponent(c.code)}`}
+                                            onClick={() => setQrBook(null)}
+                                            title="Mở trang quét QR với mã này"
+                                        >
+                                            <ScanLine size={14} />
+                                            Quét
+                                        </Link>
+                                    )}
+                                </div>
+
+                                {admin && c.status !== 'Borrowed' && (
+                                    <select
+                                        className="qr-status-select no-print"
+                                        aria-label={`Đổi trạng thái ${c.code}`}
+                                        value={c.status}
+                                        onChange={e => changeCopyStatus(c, e.target.value)}
+                                    >
+                                        <option value="Available">Trạng thái: Có sẵn</option>
+                                        <option value="Maintenance">Trạng thái: Bảo trì</option>
+                                        <option value="Lost">Trạng thái: Thất lạc</option>
+                                    </select>
+                                )}
                             </div>
                         ))}
                     </div>
                 </Modal>
-            )}
+                );
+            })()}
 
             {/* Modal chi tiết sách */}
             {detailBook && (
