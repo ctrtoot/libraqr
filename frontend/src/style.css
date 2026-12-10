@@ -103,3 +103,38 @@
 .scan-history-item b{display:block;font-size:12px;color:#283149}
 .scan-history-item small{display:block;font-size:10px;color:#7d899f;margin-top:2px}
 .scan-history-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.mobile-bottom-nav{display:none}
+.mobile-page-title{font-size:15px;font-weight:750;color:var(--ink)}
+.table-wrap{-webkit-overflow-scrolling:touch}
+@media(max-width:700px){
+  button,input,select,textarea{touch-action:manipulation}
+  input,select,textarea{font-size:16px !important}
+  .topbar{height:62px;padding:0 14px}
+  .main-content{padding:18px 12px calc(86px + env(safe-area-inset-bottom))}
+  .mobile-bottom-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(24,34,56,.06)}
+  .mobile-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 4px;border-radius:10px;color:#7a869e;font-size:10px;font-weight:700;text-align:center}
+  .mobile-nav-item.active{color:#5852df;background:#f2f1ff}
+  .btn{min-height:42px}
+  .modal-backdrop{padding:10px}
+  .modal{max-height:94dvh;border-radius:16px}
+  .form-grid{grid-template-columns:1fr}
+  .qr-head>div:last-child{width:100%;display:flex;gap:8px}
+  .qr-head>div:last-child .btn{flex:1}
+  .qr-grid{grid-template-columns:1fr}
+  .scan-intro{margin:14px auto 12px}
+  .scan-large-icon{width:54px;height:54px;margin-bottom:10px}
+  .camera-frame{height:220px}
+  .camera-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .camera-buttons .btn{width:100%;padding:10px 8px;font-size:12px}
+  .pagination-bar{justify-content:center;padding:14px}
+  .pagination-controls{width:100%;justify-content:space-between}
+  th,td{padding:12px 14px}
+  .login-side{min-height:100dvh;padding:20px 16px}
+  .book-card-actions .btn{flex:1}
+  .book-card-actions .icon-btn:first-of-type{margin-left:0}
+}
+@media(max-width:420px){
+  .book-grid{grid-template-columns:1fr}
+  .book-cover{height:190px}
+  .camera-buttons{grid-template-columns:1fr}
+}
