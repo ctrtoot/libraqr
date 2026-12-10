@@ -1,5 +1,6 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
     Plus,
     QrCode,
@@ -9,7 +10,14 @@ import {
     Printer,
     Download,
     Copy,
-    MapPin
+    MapPin,
+    Eye,
+    Sparkles,
+    ChevronLeft,
+    ChevronRight,
+    Building2,
+    Hash,
+    Layers
 } from 'lucide-react';
 
 import { QRCodeSVG } from 'qrcode.react';
@@ -51,6 +59,7 @@ const cats = [
     'Văn học',
     'Kỹ năng',
     'Công nghệ',
+    'Kinh tế',
     'Lịch sử',
     'Khoa học',
     'Phát triển bản thân',
@@ -71,6 +80,9 @@ export default function Books() {
 
     const [editing, setEditing] = useState(null);
     const [qrBook, setQrBook] = useState(null);
+    const [detailBook, setDetailBook] = useState(null);
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(8);
     const [form, setForm] = useState(emptyBook);
     const [busy, setBusy] = useState(false);
 
@@ -90,6 +102,10 @@ export default function Books() {
         load();
     }, [load]);
 
+    useEffect(() => {
+        setPage(1);
+    }, [search, category, pageSize]);
+
     // Lọc sách theo thể loại và từ khóa
     const filtered = books.filter(b =>
         (!category || b.category === category) &&
@@ -97,6 +113,11 @@ export default function Books() {
             .toLowerCase()
             .includes(search.toLowerCase())
     );
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    const currentPage = Math.min(page, totalPages);
+    const startIndex = (currentPage - 1) * pageSize;
+    const paged = filtered.slice(startIndex, startIndex + pageSize);
 
     // Mở form thêm hoặc chỉnh sửa sách
     const openForm = b => {
@@ -340,92 +361,165 @@ export default function Books() {
                         description="Hãy thay đổi bộ lọc hoặc thêm đầu sách mới."
                     />
                 ) : (
-                    <div className="book-grid">
-                        {filtered.map(b => (
-                            <article
-                                className="book-card"
-                                key={b.id}
-                            >
-                                <div className="book-cover">
-                                    {b.coverUrl ? (
-                                        <img
-                                            src={b.coverUrl}
-                                            alt={b.title}
-                                            onError={e =>
-                                                e.currentTarget.style.display = 'none'
-                                            }
-                                        />
-                                    ) : (
-                                        <>
-                                            <BookOpen size={48} />
-                                            <span>LibraQR</span>
-                                        </>
-                                    )}
-                                </div>
-
-                                <div className="book-card-body">
-                                    <div className="book-category">
-                                        {b.category}
-                                    </div>
-
-                                    <h3 title={b.title}>
-                                        {b.title}
-                                    </h3>
-
-                                    <p className="muted book-author">
-                                        {b.author}
-                                    </p>
-
-                                    <div className="book-meta">
-                                        <span>
-                                            <MapPin size={13} />
-                                            {b.shelf || 'Chưa xếp kệ'}
-                                        </span>
-
-                                        <Pill
-                                            status={
-                                                b.available
-                                                    ? 'Available'
-                                                    : 'Borrowed'
-                                            }
-                                        >
-                                            {b.available}/{b.total} có sẵn
-                                        </Pill>
-                                    </div>
-
-                                    <div className="book-card-actions">
-                                        <button
-                                            onClick={() => setQrBook(b)}
-                                            className="btn tiny secondary"
-                                        >
-                                            <QrCode size={16} />
-                                            QR ({b.total})
-                                        </button>
-
-                                        {admin && (
+                    <>
+                        <div className="book-grid">
+                            {paged.map(b => (
+                                <article
+                                    className="book-card"
+                                    key={b.id}
+                                >
+                                    <div
+                                        className="book-cover book-clickable"
+                                        onClick={() => setDetailBook(b)}
+                                        role="button"
+                                        tabIndex={0}
+                                        onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && setDetailBook(b)}
+                                        title="Xem chi tiết sách"
+                                    >
+                                        {b.coverUrl ? (
+                                            <img
+                                                src={b.coverUrl}
+                                                alt={b.title}
+                                                onError={e =>
+                                                    e.currentTarget.style.display = 'none'
+                                                }
+                                            />
+                                        ) : (
                                             <>
-                                                <button
-                                                    title="Sửa"
-                                                    className="icon-btn"
-                                                    onClick={() => openForm(b)}
-                                                >
-                                                    <Pencil size={17} />
-                                                </button>
-
-                                                <button
-                                                    title="Xóa"
-                                                    className="icon-btn danger-text"
-                                                    onClick={() => remove(b)}
-                                                >
-                                                    <Trash2 size={17} />
-                                                </button>
+                                                <BookOpen size={48} />
+                                                <span>LibraQR</span>
                                             </>
                                         )}
                                     </div>
+
+                                    <div className="book-card-body">
+                                        <div className="book-category">
+                                            {b.category}
+                                        </div>
+
+                                        <h3
+                                            className="book-clickable"
+                                            title={b.title}
+                                            onClick={() => setDetailBook(b)}
+                                        >
+                                            {b.title}
+                                        </h3>
+
+                                        <p className="muted book-author">
+                                            {b.author}
+                                        </p>
+
+                                        <div className="book-meta">
+                                            <span>
+                                                <MapPin size={13} />
+                                                {b.shelf || 'Chưa xếp kệ'}
+                                            </span>
+
+                                            <Pill
+                                                status={
+                                                    b.available
+                                                        ? 'Available'
+                                                        : 'Borrowed'
+                                                }
+                                            >
+                                                {b.available}/{b.total} có sẵn
+                                            </Pill>
+                                        </div>
+
+                                        <div className="book-card-actions">
+                                            <button
+                                                onClick={() => setDetailBook(b)}
+                                                className="btn tiny secondary"
+                                                title="Xem chi tiết"
+                                            >
+                                                <Eye size={15} />
+                                                Chi tiết
+                                            </button>
+
+                                            <button
+                                                onClick={() => setQrBook(b)}
+                                                className="btn tiny secondary"
+                                            >
+                                                <QrCode size={16} />
+                                                QR ({b.total})
+                                            </button>
+
+                                            {admin && (
+                                                <>
+                                                    <button
+                                                        title="Sửa"
+                                                        className="icon-btn"
+                                                        onClick={() => openForm(b)}
+                                                    >
+                                                        <Pencil size={17} />
+                                                    </button>
+
+                                                    <button
+                                                        title="Xóa"
+                                                        className="icon-btn danger-text"
+                                                        onClick={() => remove(b)}
+                                                    >
+                                                        <Trash2 size={17} />
+                                                    </button>
+                                                </>
+                                            )}
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+
+                        <div className="pagination-bar">
+                            <span className="muted pagination-info">
+                                Hiển thị {startIndex + 1}–{Math.min(startIndex + paged.length, filtered.length)} trên {filtered.length} đầu sách
+                            </span>
+
+                            <div className="pagination-controls">
+                                <select
+                                    aria-label="Số sách mỗi trang"
+                                    value={pageSize}
+                                    onChange={e => setPageSize(Number(e.target.value))}
+                                >
+                                    <option value={8}>8 / trang</option>
+                                    <option value={12}>12 / trang</option>
+                                    <option value={24}>24 / trang</option>
+                                </select>
+
+                                <div className="page-buttons">
+                                    <button
+                                        type="button"
+                                        className="page-btn"
+                                        disabled={currentPage <= 1}
+                                        onClick={() => setPage(currentPage - 1)}
+                                        aria-label="Trang trước"
+                                    >
+                                        <ChevronLeft size={16} />
+                                    </button>
+
+                                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
+                                        <button
+                                            key={n}
+                                            type="button"
+                                            className={`page-btn ${n === currentPage ? 'active' : ''}`}
+                                            onClick={() => setPage(n)}
+                                        >
+                                            {n}
+                                        </button>
+                                    ))}
+
+                                    <button
+                                        type="button"
+                                        className="page-btn"
+                                        disabled={currentPage >= totalPages}
+                                        onClick={() => setPage(currentPage + 1)}
+                                        aria-label="Trang sau"
+                                    >
+                                        <ChevronRight size={16} />
+                                    </button>
                                 </div>
-                            </article>
-                        ))}
-                    </div>
+                            </div>
+                        </div>
+                    </>
                 )}
             </div>
 
@@ -670,6 +764,120 @@ export default function Books() {
                                 </Pill>
                             </div>
                         ))}
+                    </div>
+                </Modal>
+            )}
+
+            {/* Modal chi tiết sách */}
+            {detailBook && (
+                <Modal
+                    title={detailBook.title}
+                    wide
+                    onClose={() => setDetailBook(null)}
+                >
+                    <div className="book-detail-layout">
+                        <div className="book-detail-cover">
+                            {detailBook.coverUrl ? (
+                                <img
+                                    src={detailBook.coverUrl}
+                                    alt={detailBook.title}
+                                    onError={e =>
+                                        e.currentTarget.style.display = 'none'
+                                    }
+                                />
+                            ) : (
+                                <>
+                                    <BookOpen size={54} />
+                                    <span>LibraQR</span>
+                                </>
+                            )}
+                        </div>
+
+                        <div className="book-detail-info">
+                            <div className="book-detail-badges">
+                                <span className="book-category">{detailBook.category}</span>
+                                <Pill status={detailBook.available ? 'Available' : 'Borrowed'}>
+                                    {detailBook.available}/{detailBook.total} bản sẵn có
+                                </Pill>
+                            </div>
+
+                            <h2 className="book-detail-title">{detailBook.title}</h2>
+                            <p className="muted book-detail-author">Tác giả: <b>{detailBook.author}</b></p>
+
+                            <div className="book-detail-specs">
+                                <div>
+                                    <Hash size={15} />
+                                    <span>ISBN: <b>{detailBook.isbn || 'Chưa cập nhật'}</b></span>
+                                </div>
+                                <div>
+                                    <Building2 size={15} />
+                                    <span>NXB: <b>{detailBook.publisher || 'Chưa cập nhật'}</b></span>
+                                </div>
+                                <div>
+                                    <MapPin size={15} />
+                                    <span>Vị trí kệ: <b>{detailBook.shelf || 'Chưa xếp kệ'}</b></span>
+                                </div>
+                                <div>
+                                    <Layers size={15} />
+                                    <span>Đang mượn: <b>{detailBook.borrowed ?? 0} bản</b></span>
+                                </div>
+                            </div>
+
+                            <div className="book-detail-desc">
+                                <b>Mô tả nội dung</b>
+                                <p>{detailBook.description || 'Chưa có mô tả chi tiết cho đầu sách này.'}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="book-detail-copies">
+                        <div className="book-detail-copies-head">
+                            <b>Danh sách bản sách vật lý ({detailBook.copies?.length || 0})</b>
+                        </div>
+                        <div className="copy-chips">
+                            {(detailBook.copies || []).map(c => (
+                                <div className="copy-chip" key={c.id}>
+                                    <span className="mono">{c.code}</span>
+                                    <Pill status={c.status}>
+                                        {statusVN[c.status] || c.status}
+                                    </Pill>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="book-detail-actions">
+                        <Link
+                            className="btn secondary"
+                            to={`/recommendations?bookId=${detailBook.id}`}
+                            onClick={() => setDetailBook(null)}
+                        >
+                            <Sparkles size={16} /> AI gợi ý tương tự
+                        </Link>
+
+                        <button
+                            type="button"
+                            className="btn secondary"
+                            onClick={() => {
+                                setQrBook(detailBook);
+                                setDetailBook(null);
+                            }}
+                        >
+                            <QrCode size={16} /> Xem QR & In tem
+                        </button>
+
+                        {admin && (
+                            <button
+                                type="button"
+                                className="btn primary"
+                                onClick={() => {
+                                    openForm(detailBook);
+                                    setDetailBook(null);
+                                }}
+                            >
+                                <Pencil size={16} /> Chỉnh sửa
+                            </button>
+                        )}
                     </div>
                 </Modal>
             )}

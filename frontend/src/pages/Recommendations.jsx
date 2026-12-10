@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, History, Sparkles, Wand2, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { get } from '../lib/api';
 import { Empty, Loading, Notice, PageHead, Pill } from '../components/UI';
 
 export default function Recommendations() {
+  const [searchParams] = useSearchParams();
+  const initialBookId = searchParams.get('bookId') || '';
   const [books, setBooks] = useState([]);
-  const [selectedBookId, setSelectedBookId] = useState('');
+  const [selectedBookId, setSelectedBookId] = useState(initialBookId);
   const [data, setData] = useState(null);
   const [loadingBooks, setLoadingBooks] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -16,11 +18,20 @@ export default function Recommendations() {
     get('/books')
       .then((list) => {
         setBooks(list);
-        if (list.length) setSelectedBookId(String(list[0].id));
+        if (initialBookId && list.some((b) => String(b.id) === String(initialBookId))) {
+          setSelectedBookId(String(initialBookId));
+        } else if (list.length) {
+          setSelectedBookId(String(list[0].id));
+        }
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoadingBooks(false));
-  }, []);
+  }, [initialBookId]);
+
+  useEffect(() => {
+    if (!initialBookId) return;
+    fetchSuggestions(`/recommendations?bookId=${encodeURIComponent(initialBookId)}`);
+  }, [initialBookId]);
 
   const fetchSuggestions = async (path) => {
     setBusy(true);
