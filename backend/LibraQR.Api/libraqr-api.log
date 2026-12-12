@@ -1,0 +1,1282 @@
+Using launch settings from C:\Users\namba\OneDrive\Desktop\LibraQR-Fullstack\backend\LibraQR.Api\Properties\launchSettings.json...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (37ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public' AND
+          c.relname='__EFMigrationsHistory'
+)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT u."Email"
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Loans" AS l)
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]
+      User profile is available. Using 'C:\Users\namba\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5088
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\namba\OneDrive\Desktop\LibraQR-Fullstack\backend\LibraQR.Api
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/health - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType33`3' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/health'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/health - 200 - application/json;+charset=utf-8 98.4371ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:5088/api/auth/login - application/json 69
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__ToLower_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Email" = @__ToLower_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType14`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost:5088/api/auth/login - 200 - application/json;+charset=utf-8 332.0840ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 85.0440ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/notifications - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/notifications'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT n."Id", n."Type", n."Channel", n."Subject", n."Message", n."CreatedAtUtc"
+      FROM "NotificationLogs" AS n
+      WHERE n."UserId" = @__id_0
+      ORDER BY n."CreatedAtUtc" DESC
+      LIMIT @__p_1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/notifications'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/notifications - 200 - application/json;+charset=utf-8 17.7171ms
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", r."CreatedAtUtc", r."ExpiresAtUtc", r."MemberId", r."ReadyAtUtc", r."Status"
+      FROM "Reservations" AS r
+      WHERE r."Status" = 1 AND r."ExpiresAtUtc" < now()
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM "Loans" AS l
+      INNER JOIN "Users" AS u ON l."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON l."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      WHERE l."Status" = 0 AND l."DueAtUtc" < now()
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT n."LoanId"
+      FROM "NotificationLogs" AS n
+      WHERE n."Type" = 'OverdueReminder' AND n."CreatedAtUtc" >= @__today_0
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 6.2442ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/notifications - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/notifications'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT n."Id", n."Type", n."Channel", n."Subject", n."Message", n."CreatedAtUtc"
+      FROM "NotificationLogs" AS n
+      WHERE n."UserId" = @__id_0
+      ORDER BY n."CreatedAtUtc" DESC
+      LIMIT @__p_1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/notifications'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/notifications - 200 - application/json;+charset=utf-8 3.5972ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/loans - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/loans'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM "Loans" AS l
+      INNER JOIN "Users" AS u ON l."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON l."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      WHERE l."MemberId" = @__id_0
+      ORDER BY l."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/loans'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/loans - 200 - application/json;+charset=utf-8 24.2077ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 4.6462ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 51.5414ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 2.6335ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[1]
+      Failed to validate the token.
+      Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '11/16/2026 9:41:55 PM', Current time (UTC): '12/12/2026 3:24:13 PM'.
+         at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+         at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+         at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[7]
+      Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '11/16/2026 9:41:55 PM', Current time (UTC): '12/12/2026 3:24:13 PM'.
+info: Microsoft.AspNetCore.Authorization.DefaultAuthorizationService[2]
+      Authorization failed. These requirements were not met:
+      DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+info: Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerHandler[12]
+      AuthenticationScheme: Bearer was challenged.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 401 0 - 20.2334ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:5088/api/auth/login - application/json 51
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__ToLower_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Email" = @__ToLower_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.UnauthorizedResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost:5088/api/auth/login - 401 0 - 50.7698ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:5088/api/auth/login - application/json 51
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__ToLower_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Email" = @__ToLower_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.UnauthorizedResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost:5088/api/auth/login - 401 0 - 3.8854ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:5088/api/auth/login - application/json 51
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__ToLower_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Email" = @__ToLower_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.UnauthorizedResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost:5088/api/auth/login - 401 0 - 2.3127ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:5088/api/auth/login - application/json 51
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__ToLower_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Email" = @__ToLower_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.UnauthorizedResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/auth/login'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost:5088/api/auth/login - 401 0 - 2.0464ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:5088/api/auth/register - application/json 123
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/auth/register'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__email_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Users" AS u
+          WHERE u."Email" = @__email_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?', @p2='?', @p3='?' (DbType = Boolean), @p4='?', @p5='?', @p6='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Users" ("CreatedAtUtc", "Email", "FullName", "IsActive", "PasswordHash", "Phone", "Role")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+      RETURNING "Id";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?', @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime), @p3='?', @p4='?', @p5='?', @p6='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "AuditLogs" ("Action", "ActorUserId", "CreatedAtUtc", "Detail", "EntityId", "EntityType", "IpAddress")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+      RETURNING "Id";
+info: Microsoft.AspNetCore.Http.Result.CreatedResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.CreatedResult[3]
+      Writing value of type '<>f__AnonymousType14`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/auth/register'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost:5088/api/auth/register - 201 - application/json;+charset=utf-8 342.8744ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/dashboard'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Books" AS b
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Copies" AS c
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Copies" AS c
+      WHERE c."Status" = 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Copies" AS c
+      WHERE c."Status" = 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Loans" AS l
+      WHERE l."MemberId" = @__id_0 AND l."Status" = 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Loans" AS l
+      WHERE l."MemberId" = @__id_0 AND l."Status" = 0 AND l."DueAtUtc" < now()
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."BookCopyId", t."BorrowedAtUtc", t."DueAtUtc", t."LastRenewedAtUtc", t."MemberId", t."Note", t."RenewalCount", t."ReturnedAtUtc", t."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM (
+          SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status"
+          FROM "Loans" AS l
+          WHERE l."MemberId" = @__id_0
+          ORDER BY l."BorrowedAtUtc" DESC
+          LIMIT @__p_1
+      ) AS t
+      INNER JOIN "Users" AS u ON t."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON t."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      ORDER BY t."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType18`8' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/dashboard'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/dashboard - 200 - application/json;+charset=utf-8 73.8428ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/loans - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/loans'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM "Loans" AS l
+      INNER JOIN "Users" AS u ON l."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON l."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      WHERE l."MemberId" = @__id_0
+      ORDER BY l."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/loans'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/loans - 200 - application/json;+charset=utf-8 3.3234ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 18.0469ms
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 164.5039ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 3.4011ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/loans - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/loans'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM "Loans" AS l
+      INNER JOIN "Users" AS u ON l."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON l."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      WHERE l."MemberId" = @__id_0
+      ORDER BY l."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/loans'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/loans - 200 - application/json;+charset=utf-8 6.9064ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 6.3670ms
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 7.3381ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 2.0920ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/loans - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/loans'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM "Loans" AS l
+      INNER JOIN "Users" AS u ON l."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON l."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      WHERE l."MemberId" = @__id_0
+      ORDER BY l."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/loans'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/loans - 200 - application/json;+charset=utf-8 2.4688ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 1.9950ms
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 2.5726ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 3.5966ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 2.3668ms
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 3.1994ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 3.3416ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 3.1896ms
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 3.9462ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 1.9435ms
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 2.3676ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 2.6661ms
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 3.8056ms
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 151.3992ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/auth/me - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role"
+      FROM "Users" AS u
+      WHERE u."Id" = @__p_0
+      LIMIT 1
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType15`5' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/auth/me'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/auth/me - 200 - application/json;+charset=utf-8 4.0424ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 6.5353ms
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 10.8278ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/loans - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/loans'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM "Loans" AS l
+      INNER JOIN "Users" AS u ON l."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON l."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      WHERE l."MemberId" = @__id_0
+      ORDER BY l."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/loans'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/loans - 200 - application/json;+charset=utf-8 2.1794ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 2.9448ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 5.7734ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 2.7936ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/dashboard'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Books" AS b
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Copies" AS c
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Copies" AS c
+      WHERE c."Status" = 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Copies" AS c
+      WHERE c."Status" = 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Loans" AS l
+      WHERE l."MemberId" = @__id_0 AND l."Status" = 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Loans" AS l
+      WHERE l."MemberId" = @__id_0 AND l."Status" = 0 AND l."DueAtUtc" < now()
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."BookCopyId", t."BorrowedAtUtc", t."DueAtUtc", t."LastRenewedAtUtc", t."MemberId", t."Note", t."RenewalCount", t."ReturnedAtUtc", t."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM (
+          SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status"
+          FROM "Loans" AS l
+          WHERE l."MemberId" = @__id_0
+          ORDER BY l."BorrowedAtUtc" DESC
+          LIMIT @__p_1
+      ) AS t
+      INNER JOIN "Users" AS u ON t."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON t."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      ORDER BY t."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType18`8' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/dashboard'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/dashboard - 200 - application/json;+charset=utf-8 14.7042ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 1.9029ms
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 2.4047ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/loans - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/loans'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM "Loans" AS l
+      INNER JOIN "Users" AS u ON l."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON l."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      WHERE l."MemberId" = @__id_0
+      ORDER BY l."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/loans'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/loans - 200 - application/json;+charset=utf-8 2.1435ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 2.5950ms
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 2.2991ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/loans - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/loans'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM "Loans" AS l
+      INNER JOIN "Users" AS u ON l."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON l."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      WHERE l."MemberId" = @__id_0
+      ORDER BY l."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/loans'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/loans - 200 - application/json;+charset=utf-8 4.1194ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/reservations - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."BookId", b."Title", r."MemberId", u."FullName", r."Status", r."CreatedAtUtc", r."ReadyAtUtc", r."ExpiresAtUtc"
+      FROM "Reservations" AS r
+      INNER JOIN "Books" AS b ON r."BookId" = b."Id"
+      INNER JOIN "Users" AS u ON r."MemberId" = u."Id"
+      WHERE r."MemberId" = @__currentUserId_0
+      ORDER BY r."CreatedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'List`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/reservations'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/reservations - 200 - application/json;+charset=utf-8 3.5785ms
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 3.0919ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 2.2401ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/books - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/books'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status"
+      FROM "Books" AS b
+      LEFT JOIN "Copies" AS c ON b."Id" = c."BookId"
+      ORDER BY b."Id" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'SelectListIterator`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/books'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/books - 200 - application/json;+charset=utf-8 2.1258ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:5088/api/dashboard - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/dashboard'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Books" AS b
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Copies" AS c
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Copies" AS c
+      WHERE c."Status" = 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Copies" AS c
+      WHERE c."Status" = 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Loans" AS l
+      WHERE l."MemberId" = @__id_0 AND l."Status" = 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Loans" AS l
+      WHERE l."MemberId" = @__id_0 AND l."Status" = 0 AND l."DueAtUtc" < now()
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."BookCopyId", t."BorrowedAtUtc", t."DueAtUtc", t."LastRenewedAtUtc", t."MemberId", t."Note", t."RenewalCount", t."ReturnedAtUtc", t."Status", u."Id", u."CreatedAtUtc", u."Email", u."FullName", u."IsActive", u."PasswordHash", u."Phone", u."Role", c."Id", c."BookId", c."Code", c."CreatedAtUtc", c."Status", b."Id", b."Author", b."Category", b."CoverUrl", b."CreatedAtUtc", b."Description", b."Isbn", b."Publisher", b."Shelf", b."Title"
+      FROM (
+          SELECT l."Id", l."BookCopyId", l."BorrowedAtUtc", l."DueAtUtc", l."LastRenewedAtUtc", l."MemberId", l."Note", l."RenewalCount", l."ReturnedAtUtc", l."Status"
+          FROM "Loans" AS l
+          WHERE l."MemberId" = @__id_0
+          ORDER BY l."BorrowedAtUtc" DESC
+          LIMIT @__p_1
+      ) AS t
+      INNER JOIN "Users" AS u ON t."MemberId" = u."Id"
+      INNER JOIN "Copies" AS c ON t."BookCopyId" = c."Id"
+      INNER JOIN "Books" AS b ON c."BookId" = b."Id"
+      ORDER BY t."BorrowedAtUtc" DESC
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType18`8' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/dashboard'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost:5088/api/dashboard - 200 - application/json;+charset=utf-8 6.4068ms

@@ -62,6 +62,45 @@ namespace LibraQR.Api.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("LibraQR.Api.Models.AuditLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("ActorUserId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Detail")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EntityId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("IpAddress")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAtUtc");
+
+                    b.ToTable("AuditLogs");
+                });
+
             modelBuilder.Entity("LibraQR.Api.Models.Book", b =>
                 {
                     b.Property<int>("Id")
@@ -155,11 +194,17 @@ namespace LibraQR.Api.Migrations
                     b.Property<DateTime>("DueAtUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("LastRenewedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int>("MemberId")
                         .HasColumnType("integer");
 
                     b.Property<string>("Note")
                         .HasColumnType("text");
+
+                    b.Property<int>("RenewalCount")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime?>("ReturnedAtUtc")
                         .HasColumnType("timestamp with time zone");
@@ -169,11 +214,90 @@ namespace LibraQR.Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BookCopyId")
+                        .IsUnique()
+                        .HasFilter("\"Status\" = 0");
+
                     b.HasIndex("MemberId");
 
                     b.HasIndex("BookCopyId", "Status");
 
                     b.ToTable("Loans");
+                });
+
+            modelBuilder.Entity("LibraQR.Api.Models.NotificationLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Channel")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("LoanId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LoanId", "Type", "CreatedAtUtc");
+
+                    b.ToTable("NotificationLogs");
+                });
+
+            modelBuilder.Entity("LibraQR.Api.Models.Reservation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("ExpiresAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("MemberId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("ReadyAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MemberId");
+
+                    b.HasIndex("BookId", "Status", "CreatedAtUtc");
+
+                    b.ToTable("Reservations");
                 });
 
             modelBuilder.Entity("LibraQR.Api.Models.BookCopy", b =>
@@ -206,6 +330,25 @@ namespace LibraQR.Api.Migrations
                     b.Navigation("Member");
                 });
 
+            modelBuilder.Entity("LibraQR.Api.Models.Reservation", b =>
+                {
+                    b.HasOne("LibraQR.Api.Models.Book", "Book")
+                        .WithMany("Reservations")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LibraQR.Api.Models.AppUser", "Member")
+                        .WithMany()
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Member");
+                });
+
             modelBuilder.Entity("LibraQR.Api.Models.AppUser", b =>
                 {
                     b.Navigation("Loans");
@@ -214,6 +357,8 @@ namespace LibraQR.Api.Migrations
             modelBuilder.Entity("LibraQR.Api.Models.Book", b =>
                 {
                     b.Navigation("Copies");
+
+                    b.Navigation("Reservations");
                 });
 
             modelBuilder.Entity("LibraQR.Api.Models.BookCopy", b =>

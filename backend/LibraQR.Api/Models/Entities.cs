@@ -3,6 +3,7 @@ namespace LibraQR.Api.Models;
 public enum CopyStatus { Available, Borrowed, Maintenance, Lost }
 public enum LoanStatus { Borrowed, Returned }
 public enum UserRole { Admin, Member }
+public enum ReservationStatus { Waiting, Ready, Cancelled, Fulfilled }
 
 public sealed class AppUser
 {
@@ -30,6 +31,7 @@ public sealed class Book
     public string? Description { get; set; }
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     public List<BookCopy> Copies { get; set; } = [];
+    public List<Reservation> Reservations { get; set; } = [];
 }
 
 public sealed class BookCopy
@@ -55,4 +57,43 @@ public sealed class Loan
     public DateTime? ReturnedAtUtc { get; set; }
     public LoanStatus Status { get; set; } = LoanStatus.Borrowed;
     public string? Note { get; set; }
+    public int RenewalCount { get; set; }
+    public DateTime? LastRenewedAtUtc { get; set; }
+}
+
+public sealed class Reservation
+{
+    public int Id { get; set; }
+    public int BookId { get; set; }
+    public Book Book { get; set; } = null!;
+    public int MemberId { get; set; }
+    public AppUser Member { get; set; } = null!;
+    public ReservationStatus Status { get; set; } = ReservationStatus.Waiting;
+    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public DateTime? ReadyAtUtc { get; set; }
+    public DateTime? ExpiresAtUtc { get; set; }
+}
+
+public sealed class AuditLog
+{
+    public long Id { get; set; }
+    public int? ActorUserId { get; set; }
+    public string Action { get; set; } = "";
+    public string EntityType { get; set; } = "";
+    public string EntityId { get; set; } = "";
+    public string? Detail { get; set; }
+    public string? IpAddress { get; set; }
+    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+}
+
+public sealed class NotificationLog
+{
+    public long Id { get; set; }
+    public int UserId { get; set; }
+    public int? LoanId { get; set; }
+    public string Type { get; set; } = "";
+    public string Channel { get; set; } = "InApp";
+    public string Subject { get; set; } = "";
+    public string Message { get; set; } = "";
+    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
 }

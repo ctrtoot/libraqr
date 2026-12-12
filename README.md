@@ -135,6 +135,14 @@ Nếu API chạy trên domain hoặc port khác: sao chép `.env.example` thành
 
 ## Lưu ý khi triển khai production
 
-Đây là MVP nền tảng, **chưa phải bản production hardened**. Trước khi vận hành cần thêm: HTTPS cả FE/BE; cấu hình CORS domain thật; đổi mật khẩu và secret mặc định; rate limiting login; luồng đổi/reset mật khẩu; token refresh hoặc đăng xuất cưỡng bức; backup SQLite; migration EF Core; structured logging và kiểm thử transaction/concurrency; phân trang; audit trail; validation đầu vào và xử lý ngoại lệ API đồng nhất. Với nhiều thiết bị/quy mô lớn, chuyển database sang PostgreSQL hoặc SQL Server và sử dụng migration.
+Đây là MVP nền tảng, **chưa phải bản production hardened**. Bản hiện tại đã dùng PostgreSQL, EF Core migration, rate limit cho đăng nhập/đăng ký, audit log và ràng buộc một lượt mượn đang hoạt động trên mỗi bản sách. Trước khi vận hành cần cấu hình HTTPS, CORS domain thật, đổi tài khoản demo/JWT secret, lịch backup tự động, SMTP thật, reset mật khẩu, token refresh hoặc đăng xuất cưỡng bức, logging tập trung, monitoring và kiểm thử tải/concurrency.
 
-> Lưu ý kiểm thử: Môi trường tạo mã nguồn này không có `dotnet`, vì vậy chưa chạy `dotnet build`, chưa xác minh runtime của C# API. Có thể dùng các lệnh trên tại máy đã cài .NET SDK 8 để build và chạy.
+## Sao lưu PostgreSQL
+
+Tạo backup thủ công trên máy có PostgreSQL client tools:
+
+```powershell
+.\scripts\backup-postgres.ps1 -ConnectionString "Host=localhost;Port=5432;Database=libraqr;Username=postgres;Password=YOUR_PASSWORD"
+```
+
+Script tạo file `.dump` trong thư mục `backups`. Hãy đặt lịch chạy hằng ngày bằng Windows Task Scheduler hoặc cơ chế scheduled job của nền tảng triển khai, và lưu bản sao ở nơi tách biệt với máy chủ.

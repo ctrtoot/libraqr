@@ -1,0 +1,16 @@
+
+> libraqr-frontend@1.0.0 dev
+> vite --host 0.0.0.0
+
+
+  VITE v6.4.6  ready in 833 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://26.212.54.250:5173/
+  ➜  Network: http://192.168.2.9:5173/
+  ➜  press h + enter to show help
+9:52:08 PM [vite] (client) hmr update /src/pages/Reservations.jsx
+9:52:08 PM [vite] (client) hmr update /src/main.jsx
+9:52:08 PM [vite] (client) hmr update /src/style.css
+10:17:34 PM [vite] (client) hmr update /src/style.css
+10:17:43 PM [vite] (client) hmr update /src/pages/Profile.jsx
